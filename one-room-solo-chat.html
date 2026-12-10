@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>ONE ROOM — Just You</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#10151d;--panel2:#151c26;--line:#263241;--muted:#8b98a9;--text:#edf3fa;--green:#b7f36b;--green2:#8dcf43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2930 0%,#080b10 58%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(760px,calc(100% - 28px));margin:0 auto;padding:38px 0 54px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:54px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.12em;font-size:13px}
+.mark{height:30px;width:30px;border-radius:9px;background:var(--green);color:#10160b;display:grid;place-items:center;font-weight:1000;font-size:18px}
+.status{font-size:11px;color:var(--green);border:1px solid #435d31;background:#182414;padding:5px 10px;border-radius:99px;letter-spacing:.08em}
+.hero{text-align:center;margin-bottom:30px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.22em;font-weight:800}
+h1{font-size:clamp(38px,8vw,62px);line-height:1.02;letter-spacing:-.055em;margin:13px 0 14px;font-weight:900}
+.sub{color:#a6b1bf;max-width:470px;margin:auto;font-size:15px}
+.card{background:linear-gradient(180deg,#121923,#0e131b);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0006}
+.room-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.room-name{font-size:13px;font-weight:800;letter-spacing:.09em}.room-meta{color:var(--muted);font-size:11px}
+.self{border:1px solid #35452d;background:#172016;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#273421;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px}
+.self strong{display:block;font-size:13px}.self small{color:#9eaa98;font-size:11px}
+.tag{margin-left:auto;font-size:10px;color:var(--green);border:1px solid #405a30;border-radius:99px;padding:4px 8px}
+.chat{height:260px;overflow:auto;border:1px solid var(--line);background:#0a0e14;border-radius:13px;padding:15px;display:flex;flex-direction:column;gap:12px}
+.empty{margin:auto;text-align:center;color:#7f8b9b;font-size:13px;max-width:260px}.empty .bubble{font-size:28px;margin-bottom:8px}
+.msg{align-self:flex-end;max-width:85%;background:#1d2a19;border:1px solid #3b542e;border-radius:14px 14px 4px 14px;padding:9px 12px;overflow-wrap:anywhere}
+.msg .who{font-size:10px;color:var(--green);font-weight:800;margin-bottom:3px;letter-spacing:.06em}.msg .body{font-size:14px;white-space:pre-wrap}
+.compose{display:flex;gap:9px;margin-top:12px}.compose input{flex:1;min-width:0;background:#0a0e14;border:1px solid var(--line);border-radius:11px;padding:13px 14px;color:var(--text);font:inherit;outline:none}.compose input:focus{border-color:#789c4e}
+button{border:0;border-radius:11px;background:var(--green);color:#14200b;padding:0 19px;font-weight:900;cursor:pointer}button:hover{background:#c9ff83}button:active{transform:translateY(1px)}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:var(--muted);font-size:11px}.clear{background:transparent;border:1px solid var(--line);color:#b5c0cd;padding:7px 11px;font-size:11px}
+.note{text-align:center;color:#718093;font-size:11px;margin-top:22px}.footer{text-align:center;color:#536071;font-size:10px;margin-top:28px;letter-spacing:.05em}
+@media(max-width:520px){.wrap{padding-top:23px}.top{margin-bottom:40px}.card{padding:15px}.chat{height:46vh;min-height:230px}.compose button{padding:0 14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">1</div><span>ONE ROOM</span></div>
+    <div class="status">● SOLO SESSION</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">NO STRANGERS. NO MATCHMAKING.</div>
+    <h1>Meet yourself.</h1>
+    <p class="sub">One person. One room. Your own thoughts, in a chat window. No accounts, no strangers, no noise.</p>
+  </section>
+  <section class="card" aria-label="Your private solo chat room">
+    <div class="room-head"><div class="room-name">YOUR ROOM</div><div class="room-meta">1 / 1 PARTICIPANT</div></div>
+    <div class="self"><div class="avatar">Y</div><div><strong>You</strong><small>Only person in this room</small></div><span class="tag">HOST</span></div>
+    <div class="chat" id="chat" aria-live="polite">
+      <div class="empty" id="empty"><div class="bubble">◌</div><strong>It's quiet in here.</strong><br>Send a message to start your solo conversation.</div>
+    </div>
+    <form class="compose" id="form"><input id="message" maxlength="1000" autocomplete="off" placeholder="Say something to yourself…" aria-label="Message"><button type="submit">Send ↗</button></form>
+    <div class="actions"><span>PRIVATE ON THIS DEVICE · NOTHING IS SENT</span><button class="clear" id="clear" type="button">Clear room</button></div>
+  </section>
+  <p class="note">A little space to think out loud. Your messages stay in this browser tab only.</p>
+  <div class="footer">ONE ROOM · JUST YOU</div>
+</main>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('message'),chat=document.getElementById('chat'),empty=document.getElementById('empty'),clear=document.getElementById('clear');
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;empty?.remove();const item=document.createElement('div');item.className='msg';const who=document.createElement('div');who.className='who';who.textContent='YOU';const body=document.createElement('div');body.className='body';body.textContent=value;item.append(who,body);chat.append(item);chat.scrollTop=chat.scrollHeight;input.value='';input.focus();});
+clear.addEventListener('click',()=>{chat.replaceChildren();const node=document.createElement('div');node.className='empty';node.id='empty';node.innerHTML='<div class="bubble">◌</div><strong>It's quiet in here.</strong><br>Send a message to start your solo conversation.';chat.append(node);input.focus();});
+</script>
+</body>
+</html>
